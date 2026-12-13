@@ -172,10 +172,17 @@ class Site:
         L = self.text.split("\n")
         i = L.index("const DATA = {")
         assert L[i + 1] == "  teams: [", L[i + 1]
-        j = L.index("  ],", i)
-        assert L[j + 1] == "  games: [", L[j + 1]
-        k = L.index("  ]", j + 1)
-        assert L[k + 1] == "};", L[k + 1]
+        # Array ends are matched ignoring indentation: the Dec 8, 2026 schedule re-pull wrote the games
+        # closing bracket as "]" instead of "  ]", which broke every nightly run (ValueError: '  ]' is not in list).
+        def _close(start, want):
+            for n in range(start, len(L)):
+                if L[n].strip() in want:
+                    return n
+            raise ValueError(f"closing {'/'.join(want)} of DATA array not found after line {start + 1}")
+        j = _close(i + 2, ("],",))
+        assert L[j + 1].strip() == "games: [", L[j + 1]
+        k = _close(j + 2, ("]", "],"))
+        assert L[k + 1].strip() == "};", L[k + 1]
         rows = lambda a, b: [json.loads(x.strip().rstrip(",")) for x in L[a:b] if x.strip()]
         self.L, self.i, self.k = L, i, k
         self.teams = rows(i + 2, j)
