@@ -2917,6 +2917,19 @@
    "state": "applied",
    "winner": "home"
   },
+  "e2713711-9314-4f36-98f6-46396023e37a": {
+   "awayMp": "53c7b3ee-846d-4688-8146-b9d8db5fe756",
+   "awayScore": 23,
+   "date": "2026-12-29",
+   "forfeit": false,
+   "gameId": "sd26-0289",
+   "homeMp": "26bad2b1-0169-4c98-83b4-7650d8cb3b30",
+   "homeScore": 59,
+   "neutral": null,
+   "source": "scores-page",
+   "state": "applied",
+   "winner": "home"
+  },
   "e31f71a0-be3c-4871-9002-dbf5225c5b33": {
    "awayMp": "5419de60-b1f8-494f-bc6e-db6163f30b56",
    "awayScore": 59,
